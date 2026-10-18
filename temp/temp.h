@@ -1,13 +1,15 @@
 /* Temporary Storage in C */
 
+// TODO:
+// - possibility to create custom temp allocators, manage them in some datastructure and return ID/pointer that user will then pass to alloc functions
+
 #ifndef INCLUDE_TEMP_H
 #define INCLUDE_TEMP_H
 
 #include <string.h>
 #include <stdarg.h>
-#include <stdio.h> // TODO: remove
 
-typedef unsigned char *Byte;
+typedef unsigned char Byte;
 
 #ifndef TEMP_BUFFER_SIZE 
 #define TEMP_BUFFER_SIZE (4096*256) // 1 MB
@@ -34,6 +36,7 @@ static void _temp_reset(void)
 void *temp_alloc(size_t size)
 {
     if (size == 0) return NULL;
+    if (size > TEMP_BUFFER_SIZE) return NULL;
 
     if (cursor - _temp_buffer + size >= TEMP_BUFFER_SIZE) {
         printf("Reset\n");
