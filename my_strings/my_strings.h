@@ -15,7 +15,7 @@ void s_push(String *s, char c);
 void s_push_null(String *s);
 void s_push_str(String *s, char *str, size_t len);
 void s_push_cstr(String *s, char *str);
-void s_push_fstr(String *s, char *fmt, ...);
+void s_push_fstr(String *s, char *fmt, ...) __attribute__ ((format (printf, 2, 3)));
 void s_insert(String *s, char c, size_t i);
 
 char s_pop(String *s);
