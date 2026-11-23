@@ -126,6 +126,13 @@ struct DA {
 
 #define da_remove_first(da) da_remove((da), 0)
 
+#define da_remove_unordered(da, i)                   \
+    do {                                             \
+        size_t j = (i);                              \
+        assert(j < (da)->count);                     \
+        (da)->items[j] = (da)->items[--(da)->count]; \
+    } while(0)
+
 /*================== Iterators =====================*/
 
 #define da_for(da, i) for (size_t i = 0; i < (da).count; i++)
