@@ -16,7 +16,7 @@ uint64_t rng_generate(RNG *rng);
 double rng_generate_double(RNG *rng);
 bool rng_bernoulli(RNG *rng, double p);
 
-int64_t rng_range(RNG *rng, int64_t begin, int64_t end);
+int64_t rng_generate_in_range(RNG *rng, int64_t begin, int64_t end);
 
 #endif // RNG_H_
 
@@ -58,7 +58,7 @@ double rng_generate_double(RNG *rng) { return rng_generate(rng) / ((double)UINT6
 
 bool rng_bernoulli(RNG *rng, double p) { return rng_generate_double(rng) < p; }
 
-int64_t rng_range(RNG *rng, int64_t begin, int64_t end)
+int64_t rng_generate_in_range(RNG *rng, int64_t begin, int64_t end)
 {
     assert(end >= begin);
 
