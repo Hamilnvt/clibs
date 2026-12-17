@@ -160,13 +160,13 @@ static inline bool pool_prev_active(const Pool *p, uint32_t start_index,
     return false;
 }
 
-#define POOL_ID_IS_NULL(id) ((id).gen == 0)
-
 #define DEFINE_POOL_ID(Type) \
     typedef struct { \
         uint32_t index; \
         uint32_t gen; \
     } Type##_ID; \
+    static inline Type##_ID Type##_ID_null(void) { return (Type##_ID){0}; } \
+    static inline bool Type##_ID_is_null(Type##_ID id) { return id.gen == 0; } \
 
 #define DEFINE_POOL(Type) \
     typedef struct { \
